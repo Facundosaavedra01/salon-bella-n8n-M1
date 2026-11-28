@@ -1,0 +1,395 @@
+{
+  "name": "SB - Consultar disponibilidad (tool)",
+  "nodes": [
+    {
+      "id": "80c3d9d4-129b-48f9-a551-0099cf193bde",
+      "name": "Entrada",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "servicio_id",
+              "type": "string"
+            },
+            {
+              "name": "fecha",
+              "type": "string"
+            },
+            {
+              "name": "profesional_id",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fdb0ffb2-0185-4c84-9c1d-ac2ee1e8de54",
+      "name": "Leer servicios",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "servicios"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "1f07d424-1483-4ea1-925f-cdac2c81cfcf",
+      "name": "Leer profesionales",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "profesionales"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "54005156-2e6a-4e6a-be1e-87810614e6aa",
+      "name": "Leer agenda",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "agenda_profesionales"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "4430918f-dc26-4275-8688-7e3e64b5f488",
+      "name": "Leer horarios",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "horarios"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "6f5d7707-f8d4-446a-a9f3-d8467f58d379",
+      "name": "Leer bloqueos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "bloqueos"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "c6540eb4-f266-497b-af08-121615aaf41e",
+      "name": "Leer citas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "citas"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "10bed379-ea9c-409b-9b48-d9d77cced06e",
+      "name": "Leer negocio",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "negocio"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "3413c75c-aa08-4875-9ef2-16402da97cf7",
+      "name": "Calcular disponibilidad",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Lógica de agenda de Salón Bella. Determinista: lee todo de SalonBella_DB, no tiene datos fijos.\nconst TZ = 'America/Argentina/Buenos_Aires';\nconst rows = (n) => $(n).all().map(i => i.json).filter(r => Object.keys(r).length > 0);\nconst S = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst toMin = (h) => { const m = S(h).match(/^(\\d{1,2}):(\\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; };\nconst fmt = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');\nconst num = (v) => { const s = S(v); const n = parseFloat(s.replace('%', '').replace(',', '.')); return s.includes('%') ? n / 100 : n; };\n\nconst neg = {};\nrows('Leer negocio').forEach(r => { neg[S(r.clave)] = r.valor; });\nconst servicios = rows('Leer servicios');\nconst profes = rows('Leer profesionales');\nconst agenda = rows('Leer agenda');\nconst horarios = rows('Leer horarios');\nconst bloqueos = rows('Leer bloqueos');\nconst citas = rows('Leer citas');\nconst DIAS = ['', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];\nconst DIAS_PL = ['', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados', 'domingos'];\nconst intervalo = num(neg.intervalo_turnos_minutos) || 15;\nconst antMinH = num(neg.reserva_anticipacion_minima_horas) || 0;\nconst antMaxD = num(neg.reserva_anticipacion_maxima_dias) || 60;\nconst ahora = DateTime.now().setZone(TZ);\nconst hoy = ahora.startOf('day');\n\nfunction parseFecha(f) {\n  f = S(f);\n  let d = DateTime.fromISO(f, { zone: TZ });\n  if (!d.isValid) {\n    const m = f.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);\n    if (m) d = DateTime.fromObject({ year: +m[3], month: +m[2], day: +m[1] }, { zone: TZ });\n  }\n  return d.isValid ? d.startOf('day') : null;\n}\n\nfunction servicioActivo(id) {\n  const s = servicios.find(x => S(x.id).toUpperCase() === S(id).toUpperCase());\n  return s && S(s.activo) === 'si' ? s : null;\n}\n\nfunction rangos(lista) {\n  const out = [];\n  let ini = lista[0], prev = lista[0];\n  for (let i = 1; i <= lista.length; i++) {\n    const t = lista[i];\n    if (t !== undefined && t === prev + intervalo) { prev = t; continue; }\n    out.push(ini === prev ? fmt(ini) : `${fmt(ini)} a ${fmt(prev)}`);\n    ini = t; prev = t;\n  }\n  return out.join(', ');\n}\n\n// Evalúa un día: abierto/cerrado, motivo y horarios de inicio libres por profesional.\nfunction evaluarDia(d, servicio, profFiltro) {\n  const fecha = d.toISODate();\n  const wd = d.weekday;\n  const base = { fecha, dia: DIAS[wd] };\n  if (d < hoy) return { ...base, abierto: false, motivo: 'La fecha ya pasó.', turnos: [] };\n  if (d > hoy.plus({ days: antMaxD })) return { ...base, abierto: false, motivo: `Se toman turnos con hasta ${antMaxD} días de anticipación.`, turnos: [] };\n  const h = horarios.find(x => Number(x.dia_semana) === wd);\n  if (!h || S(h.abierto) !== 'si') return { ...base, abierto: false, motivo: `El salón no abre los ${DIAS_PL[wd]}.`, turnos: [] };\n  const bl = bloqueos.filter(b => S(b.fecha_desde) <= fecha && fecha <= (S(b.fecha_hasta) || S(b.fecha_desde)));\n  const cierre = bl.find(b => !S(b.profesional_id) && !S(b.hora_desde));\n  if (cierre) return { ...base, abierto: false, motivo: S(cierre.motivo), turnos: [] };\n\n  const dur = num(servicio.duracion_minutos);\n  const candidatas = profes.filter(p => S(p.activo) === 'si'\n    && S(p.servicios_habilitados).split(',').map(x => x.trim()).includes(S(servicio.id))\n    && (!S(profFiltro) || S(p.id).toUpperCase() === S(profFiltro).toUpperCase()));\n  const turnos = [], avisos = [];\n  for (const p of candidatas) {\n    const ag = agenda.find(a => S(a.profesional_id) === S(p.id) && Number(a.dia_semana) === wd);\n    if (!ag) { avisos.push(`${S(p.nombre)} no trabaja los ${DIAS_PL[wd]}.`); continue; }\n    const ini = Math.max(toMin(ag.desde), toMin(h.abre));\n    const fin = Math.min(toMin(ag.hasta), toMin(h.cierra));\n    const ocupado = [];\n    for (const b of bl) {\n      if (S(b.profesional_id) && S(b.profesional_id) !== S(p.id)) continue;\n      if (!S(b.hora_desde)) { ocupado.push([0, 1440]); avisos.push(`${S(p.nombre)}: ${S(b.motivo)}`); }\n      else ocupado.push([toMin(b.hora_desde), toMin(b.hora_hasta)]);\n    }\n    citas.filter(c => S(c.profesional_id) === S(p.id) && S(c.fecha) === fecha && S(c.estado) !== 'cancelada')\n      .forEach(c => ocupado.push([toMin(c.hora_inicio), toMin(c.hora_fin)]));\n    let desde = ini;\n    if (fecha === ahora.toISODate()) desde = Math.max(ini, ahora.hour * 60 + ahora.minute + antMinH * 60);\n    const libres = [];\n    for (let t = Math.ceil(desde / intervalo) * intervalo; t + dur <= fin; t += intervalo) {\n      if (!ocupado.some(([a, b]) => t < b && t + dur > a)) libres.push(t);\n    }\n    if (libres.length) turnos.push({ profesional_id: S(p.id), profesional: S(p.nombre), horarios_de_inicio: rangos(libres), _libres: libres });\n  }\n  if (!candidatas.length) avisos.push('Ninguna profesional activa hace ese servicio con ese filtro.');\n  return { ...base, abierto: true, motivo: turnos.length ? '' : 'No hay horarios libres ese día para ese servicio.', avisos, turnos };\n}\n\nconst limpiar = (x) => ({ ...x, turnos: (x.turnos || []).map(({ _libres, ...r }) => r) });\n\nfunction proximasFechas(desde, servicio, prof, cantidad = 3) {\n  const out = [];\n  let d = desde < hoy ? hoy : desde;\n  for (let i = 1; i <= 21 && out.length < cantidad; i++) {\n    const e = evaluarDia(d.plus({ days: i }), servicio, prof);\n    if (e.turnos && e.turnos.length) out.push(limpiar(e));\n  }\n  return out;\n}\n\nconst datosServicio = (s) => ({\n  id: S(s.id), nombre: S(s.nombre), duracion_minutos: num(s.duracion_minutos),\n  precio_ars: num(s.precio_ars), requiere_sena: S(s.requiere_sena),\n});\n\n// ---- Consultar disponibilidad ----\nconst inp = $('Entrada').first().json;\nconst error = (m) => [{ json: { status: 'error', data: { mensaje: m } } }];\nconst servicio = servicioActivo(inp.servicio_id);\nif (!servicio) return error('Servicio inexistente o no disponible. Obtené el id correcto con consultar_servicios.');\nconst d = parseFecha(inp.fecha);\nif (!d) return error('Fecha inválida. Usá el formato AAAA-MM-DD.');\nconst prof = S(inp.profesional_id);\nconst dia = evaluarDia(d, servicio, prof);\nconst proximas = dia.turnos.length ? [] : proximasFechas(d, servicio, prof);\nreturn [{ json: { status: 'success', data: {\n  servicio: datosServicio(servicio),\n  consulta: limpiar(dia),\n  proximas_fechas_disponibles: proximas,\n  nota: 'horarios_de_inicio indica a qué hora puede empezar el turno. Ofrecé solo esos horarios.',\n} } }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Entrada": {
+      "main": [
+        [
+          {
+            "node": "Leer servicios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer servicios": {
+      "main": [
+        [
+          {
+            "node": "Leer profesionales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer profesionales": {
+      "main": [
+        [
+          {
+            "node": "Leer agenda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer agenda": {
+      "main": [
+        [
+          {
+            "node": "Leer horarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer horarios": {
+      "main": [
+        [
+          {
+            "node": "Leer bloqueos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer bloqueos": {
+      "main": [
+        [
+          {
+            "node": "Leer citas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer citas": {
+      "main": [
+        [
+          {
+            "node": "Leer negocio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer negocio": {
+      "main": [
+        [
+          {
+            "node": "Calcular disponibilidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Argentina/Buenos_Aires",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}

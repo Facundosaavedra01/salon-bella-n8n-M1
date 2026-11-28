@@ -1,0 +1,218 @@
+{
+  "name": "SB - Derivar a la encargada (tool)",
+  "nodes": [
+    {
+      "id": "271738b4-9417-4e9f-b6ee-e78702f69317",
+      "name": "Entrada",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "motivo",
+              "type": "string"
+            },
+            {
+              "name": "nivel_riesgo",
+              "type": "string"
+            },
+            {
+              "name": "resumen",
+              "type": "string"
+            },
+            {
+              "name": "mensaje_cliente",
+              "type": "string"
+            },
+            {
+              "name": "session_id",
+              "type": "string"
+            },
+            {
+              "name": "trace_id",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d262ac86-3b73-4bd1-9eb3-eaf9a667f6e5",
+      "name": "Fila HITL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "executeOnce": true,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "62de92a9-81ed-4e50-aabd-7e9595ea0b79",
+              "name": "timestamp",
+              "value": "={{ $now.setZone('America/Argentina/Buenos_Aires').toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "661ab359-bf1c-4e89-b51b-4b7655028a17",
+              "name": "trace_id",
+              "value": "={{ $('Entrada').first().json.trace_id }}",
+              "type": "string"
+            },
+            {
+              "id": "b3987001-bf70-4c7c-9eb7-8ce7d103f3fd",
+              "name": "session_id",
+              "value": "={{ $('Entrada').first().json.session_id }}",
+              "type": "string"
+            },
+            {
+              "id": "c99b7712-f30e-46d5-8c7d-171bbf793747",
+              "name": "motivo",
+              "value": "={{ $('Entrada').first().json.motivo }}",
+              "type": "string"
+            },
+            {
+              "id": "0d13241d-b748-4831-bc33-a0120d8033cd",
+              "name": "payload",
+              "value": "={{ JSON.stringify({ mensaje_cliente: $('Entrada').first().json.mensaje_cliente, resumen: $('Entrada').first().json.resumen }) }}",
+              "type": "string"
+            },
+            {
+              "id": "f4c42feb-59b4-452c-a9ac-077e58d60b38",
+              "name": "estado",
+              "value": "pendiente",
+              "type": "string"
+            },
+            {
+              "id": "f2b75d66-dc80-4675-9861-cfe88f471190",
+              "name": "nivel_riesgo",
+              "value": "={{ ['alto', 'medio', 'bajo'].includes(String($('Entrada').first().json.nivel_riesgo).toLowerCase()) ? String($('Entrada').first().json.nivel_riesgo).toLowerCase() : 'medio' }}",
+              "type": "string"
+            },
+            {
+              "id": "3d99a55a-fb5e-4378-a8eb-ed0295ca7407",
+              "name": "respuesta_propuesta",
+              "value": "Te paso con la encargada del salón, te va a escribir a la brevedad.",
+              "type": "string"
+            },
+            {
+              "id": "16ddec6e-ef60-428d-b73c-f7ab30ac51a8",
+              "name": "canal_aviso",
+              "value": "email",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2a811f57-8a81-4c4b-b6dc-fa9e4548cfe4",
+      "name": "Registrar en cola HITL",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1Qww1eLSyiQXgkPegOZHR0f1lvIVt8_ZNO4KQcAlv3B8",
+          "cachedResultName": "SalonBella_DB"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cola_hitl"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zoBcNNFqImwrBa6E",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "36275091-ed0d-427b-a0d4-e13eebf059b6",
+      "name": "Respuesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "executeOnce": true,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({ status: 'success', data: { mensaje: 'Caso registrado. La encargada recibe el aviso por mail.' } }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Entrada": {
+      "main": [
+        [
+          {
+            "node": "Fila HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fila HITL": {
+      "main": [
+        [
+          {
+            "node": "Registrar en cola HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar en cola HITL": {
+      "main": [
+        [
+          {
+            "node": "Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Argentina/Buenos_Aires",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}
